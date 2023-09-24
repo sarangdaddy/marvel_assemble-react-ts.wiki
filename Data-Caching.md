@@ -67,27 +67,27 @@ export default cacheManager;
 
 ```
 
-<img src="https://velog.velcdn.com/images/sarang_daddy/post/34fa2aae-b8c1-4e57-a173-3adce5895b90/image.png" width="50%">
+<img src="https://velog.velcdn.com/images/sarang_daddy/post/34fa2aae-b8c1-4e57-a173-3adce5895b90/image.png" width="70%">
 
 - ONE_MINUTE_MS : 1분을 밀리초로 표현한 상수.
 - cacheManager : 캐싱 로직을 관리하는 함수. 캐시 만료 시간은 10분으로 지정.
 - `cacheData`와 `isDataValid` 두 메서드를 포함하는 객체를 반환한다.
 - **외부에서 cacheManager를 통해 캐시된 데이터를 가져오거나 새로운 데이터를 저장하고, 유효성 검사가 가능하다.**
 
-<img src="https://velog.velcdn.com/images/sarang_daddy/post/dfa146c1-d6e7-43e4-b37e-ac19fdb62c93/image.png" width="50%">
+<img src="https://velog.velcdn.com/images/sarang_daddy/post/dfa146c1-d6e7-43e4-b37e-ac19fdb62c93/image.png" width="70%">
 
 - 캐시를 저장할 객체. 
 - 각 키는 문자열이며, 값은 { data: any; expireTime: number } 형태를 가진다.
 - 여기서 data는 캐싱할 데이터를 나타내고, expireTime은 해당 데이터의 만료 시간을 나타낸다.
 
-<img src="https://velog.velcdn.com/images/sarang_daddy/post/a7ef0577-f064-451a-9cb1-a8b452201afb/image.png" width="50%">
+<img src="https://velog.velcdn.com/images/sarang_daddy/post/a7ef0577-f064-451a-9cb1-a8b452201afb/image.png" width="70%">
 
 - 주어진 키에 해당하는 데이터를 캐시에서 가져오거나 새로운 데이터를 캐시에 저장하는 함수.
 - 주어진 키가 존재하고 만료 시간이 현재 시간보다 미래라면 캐시된 데이터를 반환한다.
 - 주어진 키가 없거나 만료된 경우, 새로운 데이터와 만료 시간을 저장한다.
 - 캐시된 데이터 혹은 새로 캐시된 데이터를 반환한다.
 
-<img src="https://velog.velcdn.com/images/sarang_daddy/post/e8d31cd9-5a86-4a94-8b2d-5b819aa9e146/image.png" width="50%">
+<img src="https://velog.velcdn.com/images/sarang_daddy/post/e8d31cd9-5a86-4a94-8b2d-5b819aa9e146/image.png" width="70%">
 
 - 주어진 키의 캐시 데이터의 유효성을 검사하는 함수.
 - 주어진 키에 해당하는 데이터가 캐시에 있고 그 데이터의 만료 시간이 아직 지나지 않았다면 true를 반환한다.
@@ -128,16 +128,16 @@ export const useCacheContext: () => ICacheContext = () =>
   useContext(CacheContext);
 ```
 
-<img src="https://velog.velcdn.com/images/sarang_daddy/post/0fff9d06-0c91-42f1-a1a8-d1ae541bcc5c/image.png" width="50%">
+<img src="https://velog.velcdn.com/images/sarang_daddy/post/0fff9d06-0c91-42f1-a1a8-d1ae541bcc5c/image.png" width="70%">
 
 - cacheManager에서 반환되는 두 메서드를 사용할 수 있는 context를 생성한다.
 
-<img src="https://velog.velcdn.com/images/sarang_daddy/post/fc974327-7bc5-45b5-98a8-b35dae5b2d97/image.png" width="50%">
+<img src="https://velog.velcdn.com/images/sarang_daddy/post/fc974327-7bc5-45b5-98a8-b35dae5b2d97/image.png" width="70%">
 
 - contextProvider를 사용하여 cacheData, isDataValid를 제공한다.
 - contextProvider의 하위 컴포넌트들은 cacheData, isDataValid 함수에 접근할 수 있다.
 
-<img src="https://velog.velcdn.com/images/sarang_daddy/post/d760d835-b854-4fef-a03a-c11aee6ff617/image.png" width="50%">
+<img src="https://velog.velcdn.com/images/sarang_daddy/post/d760d835-b854-4fef-a03a-c11aee6ff617/image.png" width="70%">
 
 - 함위 컴포넌트에서 context를 사용할 useContext를 커스텀 훅으로 만들어준다.
 - 각 컴포넌트에서 useContext를 import하고 호출할 필요가 없어진다.
@@ -230,7 +230,7 @@ export const useFetch = <T>({
 };
 ```
 
-<img src="https://velog.velcdn.com/images/sarang_daddy/post/8e2b608e-6d90-4030-8a08-82e93c697346/image.png" width="50%">
+<img src="https://velog.velcdn.com/images/sarang_daddy/post/8e2b608e-6d90-4030-8a08-82e93c697346/image.png" width="70%">
 
 - Status는 데이터 가져오기 상태를 나타내는 문자열 유니언 타입이다.
 - UseFetch는 useFetch 훅이 반환하는 객체의 타입이다.
@@ -254,7 +254,7 @@ export const Home = () => {
 
 > 함수에 전달되는 모든 인자들을 객체의 속성으로 묶어서 전달하면, 순서에 구애받지 않고 인자들을 함수에 전달할 수 있다.
 
-<img src="https://velog.velcdn.com/images/sarang_daddy/post/2b6c0589-1dbe-497b-a3cd-9ee734d3b91b/image.png" width="50%">
+<img src="https://velog.velcdn.com/images/sarang_daddy/post/2b6c0589-1dbe-497b-a3cd-9ee734d3b91b/image.png" width="70%">
 
 - useFetch 함수에 전달되는 인자 정의.
 - cacheKey가 추가되었다.
@@ -267,23 +267,23 @@ export const useFetch = <T>(
 ): UseFetch<T> => {
 ```
 
-<img src="https://velog.velcdn.com/images/sarang_daddy/post/59083906-3557-48a9-83e2-4858918694b3/image.png" width="50%">
+<img src="https://velog.velcdn.com/images/sarang_daddy/post/59083906-3557-48a9-83e2-4858918694b3/image.png" width="70%">
 
 - state와 setState는 useFetch 훅의 내부 상태를 관리한다.
 - cacheData와 isDataValid 함수는 캐시 컨텍스트에서 가져온다. 
 - 이 함수들은 데이터를 캐시에 저장하고, 캐시된 데이터의 유효성을 확인하는데 사용된다.
 
-<img src="https://velog.velcdn.com/images/sarang_daddy/post/cfbfc56b-9afa-4c95-9397-af62661ea97d/image.png" width="50%">
+<img src="https://velog.velcdn.com/images/sarang_daddy/post/cfbfc56b-9afa-4c95-9397-af62661ea97d/image.png" width="70%">
 
 - useEffect를 사용하여 API에서 데이터를 가져온다.
 
-<img src="https://velog.velcdn.com/images/sarang_daddy/post/33f29d87-905c-4636-af7a-26b88f2e1b35/image.png" width="50%">
+<img src="https://velog.velcdn.com/images/sarang_daddy/post/33f29d87-905c-4636-af7a-26b88f2e1b35/image.png" width="70%">
 
 - 초기 상태(initial) 확인하여 캐시에서 유요한 데이터가 있는지 확인.
 - 유효한 데이터가 있으면 해당 데이터로 상태를 업데이트 한다.
 - 유요한 데이터가 없다면 fetchData 함수를 호출하여 API 데이터를 가져온다.
 
-<img src="https://velog.velcdn.com/images/sarang_daddy/post/8901c537-d22f-45db-9e7e-d5caff23a6bb/image.png" width="50%">
+<img src="https://velog.velcdn.com/images/sarang_daddy/post/8901c537-d22f-45db-9e7e-d5caff23a6bb/image.png" width="70%">
 
 - 클린업 함수로 언마운트 됬을 경우 네트워크 요청으로 인한 상태 변경을 방지한다.
 - useEffect의 의존성 배열을 정의한다.
@@ -293,7 +293,7 @@ export const useFetch = <T>(
 
 - 앱의 최상위 컴포넌트에서 CacheContextProvider를 사용하여 캐싱 관련 함수를 앱 전체에 제공한다.
 
-<img src="https://velog.velcdn.com/images/sarang_daddy/post/2736e0c5-e4d6-4490-bb14-3a2fb3d2f58e/image.png" width="50%">
+<img src="https://velog.velcdn.com/images/sarang_daddy/post/2736e0c5-e4d6-4490-bb14-3a2fb3d2f58e/image.png" width="70%">
 
 # Data Caching 결과
 
