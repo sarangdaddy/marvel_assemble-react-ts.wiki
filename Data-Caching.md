@@ -297,12 +297,23 @@ export const useFetch = <T>(
 
 # Data Caching 결과
 
+## 사용자 경험 개선
+
 - API로부터 데이터를 받는 동안 화면에 보이면 "Loading..."이 동일 페이지 이동시 보이지 않는다.
 - 한번 가져온 데이터를 메모리에 캐싱하여 동일한 데이터가 필요한 경우 API 요청이 생략되었다.
 
 ![](https://velog.velcdn.com/images/sarang_daddy/post/fdb490e7-5165-4088-92fd-a4c32b867c7b/image.gif)
 
 > 데이터 캐싱 매니저 함수와 Context API를 사용한 로직을 useFetch 훅에 적용하여 API에서 데이터를 가져오는 기능과 함께 데이터 캐싱 기능이 가능하도록 구현되었다. 
+
+## 성능 개선
+
+<img src="https://velog.velcdn.com/images/sarang_daddy/post/f0c11167-d065-4886-bd56-2b89ab73e1fe/image.png" width="50%">
+
+- Committed at의 값이 4.0s에서 2.2s로 개선되었으므로, 약 45% 성능 개선
+- Render의 값이 22.9ms에서 13.1ms로 개선되었으므로, 약 43% 성능 개선
+
+> Data Caching으로 네트워크 요청을 생략하니 성능 또한 개선됨을 확인할 수 있으며, "Committed at" UI가 1.8초 빨리 업데이트됨은 유의미한 개선으로 판단된다.
 
 React Query를 사용하면 기본으로 제공되는 기능이지만, 기본 원리를 이해하는 것은 라이브러리를 더욱 효율적으로 사용하고 문제가 발생 했을때 디버깅에도 용이하다고 생각한다.
 
